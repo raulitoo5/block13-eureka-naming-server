@@ -1,0 +1,18 @@
+server:
+  port: 8761
+
+# The purpose of the following lines is to ensure that the server only perfomrs the registry function.
+# This is necessary beacuse if we don´t configure it, this project will act as an Eureka client and will
+# try to registrer itself as a client.
+eureka:
+  client:
+    # Indicates it mustn´t attempt to register itself with the discovery service
+    register-with-eureka: false
+
+    # Avoid downloading all registries since(ya que) the server does not need the list of services
+    fetch-registry: false
+  server:
+    # When a service stops sending heartbeats (signs, señales), Eureka server considers it dead and remove it from the registry.
+    # For example, in production environments it is usually set to true, so Eureka marks it
+    # as "problematic" but keeps it in the registry in case (por si acaso) the issue is only a temporary network failure
+    enable-self-preservation: false
